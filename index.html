@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Like System SQL</title>
+    <style>
+        body { font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; background: #f8f9fa; }
+        .card { background: white; padding: 2rem; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); text-align: center; }
+        .heart-btn { font-size: 2rem; border: none; background: none; cursor: pointer; transition: transform 0.2s; }
+        .heart-btn:hover { transform: scale(1.2); }
+        .count { font-weight: bold; color: #e74c3c; font-size: 1.5rem; }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h3>Article #1</h3>
+        <button class="heart-btn" onclick="ajouterLike(1)">❤️</button>
+        <p><span id="nbLikes" class="count">0</span> J'aime</p>
+    </div>
+
+    <script>
+        function ajouterLike(id) {
+            const display = document.getElementById('nbLikes');
+
+            // FETCH vers le PHP
+            fetch('update_likes.php?id=' + id)
+                .then(reponse => reponse.json())
+                .then(data => {
+                    // On met à jour l'affichage avec la valeur réelle venant de SQL
+                    display.innerText = data.nouveauTotal;
+                    
+                    // Petit effet visuel
+                    display.style.transform = "scale(1.5)";
+                    setTimeout(() => display.style.transform = "scale(1)", 200);
+                })
+                .catch(err => console.error("Erreur SQL/PHP :", err));
+        }
+    </script>
+</body>
+</html>
